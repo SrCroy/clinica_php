@@ -2,15 +2,19 @@
 namespace lib;
 
 class Routes {
-    private static $URL_BASE = '/proyectos/clinica_php/public';
+    private static $URL_BASE = URL_BASE;
     private static $routes = [];
 
-    public static function get($uri, $callback) {
-        self::$routes["GET"][self::$URL_BASE.$uri] = $callback;
+    public static function get($uri, $callback, $middleware = []) {
+        self::$routes["GET"][self::$URL_BASE.$uri] = [$callback, $middleware];
     }
 
-    public static function post($uri, $callback) {
-        self::$routes["POST"][self::$URL_BASE.$uri] = $callback;
+    public static function post($uri, $callback, $middleware = []) {
+        self::$routes["POST"][self::$URL_BASE.$uri] = [$callback, $middleware];
+    }
+
+    public static function getBaseUrl() {
+        return self::$URL_BASE;
     }
 
     public static function dispatch(){
@@ -18,13 +22,20 @@ class Routes {
         $method = $_SERVER["REQUEST_METHOD"];
         //echo "Url".$uri."<br>";
         //var_dump(self::$routes);
-        foreach(self::$routes[$method] as $url=>$funcion){
+        foreach(self::$routes[$method] as $url=>$route){
+            [$funcion, $middlewares] = $route;
+
             if(strpos($url, ":")!==false){
                 $url = preg_replace("#:[a-zA-Z]+#","([a-zA-Z]+)",$url);
                 //echo $url;
                 //return;
             }
             if(preg_match("#^$url$#",$uri, $matches)){
+                // Ejecuta los middlewares antes del controlador
+                foreach($middlewares as $mw){
+                    (new $mw())->handle();
+                }
+
                 $params = array_slice($matches,1);
                 //echo json_encode($params);
                 // $response = $funcion(...$params);

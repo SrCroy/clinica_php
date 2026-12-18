@@ -5,7 +5,7 @@ class ConnectionDB implements PeticionesSql {
     private static ?PDO $pdo = null;
     private static $host = 'db';
     private static $port = 5432;
-    private static $dbname = 'app';
+    private static $dbname = 'clinica';
     private static $user = 'admin';
     private static $pass = '1234';
 

@@ -2,16 +2,16 @@
 namespace app\controller;
 
 class ControllerView {
-    public function view($vista){
-        //require_once("../app/views/HomeView.php");
-        if(file_exists("../app/views/$vista.php")){
+    public function view($vista, $datos = []) {
+        $ruta = "../app/views/$vista.php";
+
+        if(file_exists($ruta)){
+            extract($datos);
             ob_start();
-            include "../app/views/$vista.php";
-            $content = ob_get_clean();
-            return $content;
-        } else {
-            echo "vista no encotrada ../app/views/$vista.php";
+            include $ruta;
+            return ob_get_clean();
         }
-        return "hola desde la pagina Home";
+
+        return "Vista no encontrada: $ruta";
     }
 }
