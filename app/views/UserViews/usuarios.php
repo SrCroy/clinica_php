@@ -36,7 +36,7 @@
                 <hr class="border-white">
 
                 <div class="d-grid">
-                    <a href="logout" class="btn btn-outline-light">Cerrar sesión</a>
+                    <a href="<?= URL_BASE?>/logout" class="btn btn-outline-light">Cerrar sesión</a>
                 </div>
             </aside>
 
@@ -44,6 +44,7 @@
             <main class="col-12 col-md-9 col-lg-10 p-4">
                 <h2 class="h3 fw-bold text-success mb-1">Personal</h2>
                 <p class="text-muted">Informacion general de los trabajadores</p>
+                <a href="<?= URL_BASE ?>/panel/usuarios/agregar" class="btn btn-success">+ Agregar usuario</a>
                 <hr>
 
                 <table class="table">
@@ -70,11 +71,11 @@
                                 <td><?= $values['correo']?></td>
                                 <td><?= $values['rol']?></td>
                                 <td>
-                                    <a href="/editar/<?= $u['id'] ?>" class="btn btn-sm btn-warning">Editar</a>
+                                    <a href="<?=URL_BASE?>/panel/usuarios/editar/<?= $values['id'] ?>" class="btn btn-sm btn-warning">Editar</a>
                                 </td>
                                 <td>
-                                    <form method="post" action="/usuarios/eliminar" class="d-inline" onsubmit="return confirm('¿Eliminar este usuario?')">
-                                        <input type="hidden" name="id" value="<?= $u['id'] ?>">
+                                    <form method="post" action="<?= URL_BASE?>/panel/usuarios/eliminar/<?= (int) $values['id'] ?>" class="d-inline" onsubmit="return confirm('¿Eliminar este usuario?')">
+                                        <input type="hidden" name="id" id="id" value="<?= $values['id'] ?>">
                                         <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
                                     </form>
                                 </td>

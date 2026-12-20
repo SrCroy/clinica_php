@@ -22,12 +22,42 @@ class UserModel extends ConnectionDB {
         ");
     }
 
-    public function loginUser($correo, $password) {
+    public function getUserId($id) {
         return $this->fetchOne(
-            "SELECT * FROM usuarios WHERE correo =:correo AND password =:password",
+            'SELECT id, nombre, apellido, edad, correo, telefono, direccion, id_rol FROM usuarios WHERE id = :id',
+            ['id' => $id]
+        );
+    }
+
+    public function loginUser($correo) {
+        return $this->fetchOne(
+            "SELECT * FROM usuarios WHERE correo = :correo",
+            ['correo' => $correo]
+        );
+    }
+
+    public function editUser($parameters) {
+        return $this->execute(
+            "UPDATE usuarios
+                SET nombre=:nombre, apellido=:apellido, edad=:edad, direccion=:direccion, telefono=:telefono, password=:password, id_rol=:id_rol
+                WHERE id=:id;",
+            $parameters
+        );
+    }
+
+    public function add($parameters) {
+        return $this->execute(
+            "INSERT INTO usuarios(nombre, apellido, edad, direccion, correo, telefono, password, id_rol)
+            VALUES (:nombre, :apellido, :edad, :direccion, :correo, :telefono, :password, :id_rol)",
+            $parameters
+        );
+    }
+
+    public function delete($id) {
+        return $this->execute(
+            'DELETE FROM usuarios WHERE id=:id;',
             [
-                'correo' => $correo,
-                'password' => $password 
+                'id' => $id
             ]
         );
     }

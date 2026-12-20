@@ -18,15 +18,17 @@ class Routes {
     }
 
     public static function dispatch(){
-        $uri = $_SERVER["REQUEST_URI"];
+        $uri = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
         $method = $_SERVER["REQUEST_METHOD"];
         //echo "Url".$uri."<br>";
+        //echo '<pre>';
         //var_dump(self::$routes);
-        foreach(self::$routes[$method] as $url=>$route){
+        //echo '</pre>';
+        foreach(self::$routes[$method] ?? [] as $url=>$route){
             [$funcion, $middlewares] = $route;
 
             if(strpos($url, ":")!==false){
-                $url = preg_replace("#:[a-zA-Z]+#","([a-zA-Z]+)",$url);
+                $url = preg_replace("#:[a-zA-Z]+#","([a-zA-Z0-9_-]+)",$url);
                 //echo $url;
                 //return;
             }
@@ -39,10 +41,11 @@ class Routes {
                 $params = array_slice($matches,1);
                 //echo json_encode($params);
                 // $response = $funcion(...$params);
+                $response = null;
                 if(is_callable($funcion)){
                     $response = $funcion(...$params);
                 }
-                if(is_array($funcion)){
+                elseif(is_array($funcion)){
                     $controller = new $funcion[0];
                     $response = $controller->{$funcion[1]}(...$params);
                 }
@@ -56,6 +59,7 @@ class Routes {
                 return;
             }
         }
+        http_response_code(404);
         echo "404";
     }
 }

@@ -36,7 +36,7 @@
                 <hr class="border-white">
 
                 <div class="d-grid">
-                    <a href="logout" class="btn btn-outline-light">Cerrar sesión</a>
+                    <a href="<?= URL_BASE?>/logout" class="btn btn-outline-light">Cerrar sesión</a>
                 </div>
             </aside>
 

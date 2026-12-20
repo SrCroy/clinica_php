@@ -9,21 +9,20 @@ class HomeController extends ControllerView{
         return $this->view('HomeViews/index');
     }
     public function login() {
-        $request =  new Request();
-        $user =  new UserModel();
-        $correo = $request->input('correo');
+        $request  = new Request();
+        $user     = new UserModel();
+        $correo   = $request->input('correo');
         $password = $request->input('password');
-        $usuario = $user->loginUser($correo, $password);
 
-        if ($usuario) {
+        $usuario = $user->loginUser($correo);
+
+        if ($usuario && password_verify($password, $usuario['password'])) {
             Session::regenerate();
             Session::set('id', $usuario['id']);
             header('Location: /proyectos/clinica_php/public/panel');
             exit;
-        } else {
-            var_dump($correo, $password);
-            return 'Login fallido';
         }
+        return 'Login fallido';
     }
 
     public function users() {
