@@ -23,10 +23,10 @@
                         <a class="nav-link active bg-white text-success fw-semibold" href="<?= URL_BASE?>/panel">Inicio</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="<?= URL_BASE?>/panel/usuarios">Ver usuarios</a>
+                        <a class="nav-link text-white" href="<?= URL_BASE?>/panel/usuarios">Ver Usuarios</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#">Opción 2</a>
+                        <a class="nav-link text-white" href="<?= URL_BASE?>/panel/roles">Ver Roles</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-white" href="#">Opción 3</a>
@@ -72,8 +72,6 @@
                                 <td><?= $values['rol']?></td>
                                 <td>
                                     <a href="<?=URL_BASE?>/panel/usuarios/editar/<?= $values['id'] ?>" class="btn btn-sm btn-warning">Editar</a>
-                                </td>
-                                <td>
                                     <form method="post" action="<?= URL_BASE?>/panel/usuarios/eliminar/<?= (int) $values['id'] ?>" class="d-inline" onsubmit="return confirm('¿Eliminar este usuario?')">
                                         <input type="hidden" name="id" id="id" value="<?= $values['id'] ?>">
                                         <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>

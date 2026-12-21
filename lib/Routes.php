@@ -21,7 +21,7 @@ class Routes {
         $uri = parse_url($_SERVER["REQUEST_URI"], PHP_URL_PATH);
         $method = $_SERVER["REQUEST_METHOD"];
         //echo "Url".$uri."<br>";
-        //echo '<pre>';
+        //`echo '<pre>';
         //var_dump(self::$routes);
         //echo '</pre>';
         foreach(self::$routes[$method] ?? [] as $url=>$route){
